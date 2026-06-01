@@ -1,14 +1,13 @@
 
 import pandas as pd
-import os
+from pathlib import Path
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 
 
-desktop_path = os.path.expanduser("~/Desktop")
-full_path = os.path.join(desktop_path, 'medical_data.csv')
-data = pd.read_csv(full_path)
+data_path = Path(__file__).with_name("medical_data.csv")
+data = pd.read_csv(data_path)
 
 X = data[['Age']] 
 y = data['Admission Type']
